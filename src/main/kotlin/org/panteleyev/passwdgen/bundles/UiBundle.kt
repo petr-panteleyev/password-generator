@@ -1,28 +1,28 @@
-// Copyright © 2024-2026 Petr Panteleyev
-// SPDX-License-Identifier: BSD-2-Clause
+// Copyright (c) Petr Panteleyev
+// SPDX-License-Identifier: MIT
 package org.panteleyev.passwdgen.bundles
 
-import java.util.ListResourceBundle
+import org.panteleyev.util.StringBundle
 
-class UiBundle : ListResourceBundle() {
+class UiBundle : StringBundle() {
     override fun getContents(): Array<Array<Any>> = arrayOf(
-        arrayOf(Internationalization.I18N_COPY, "Copy"),
-        arrayOf(Internationalization.I18N_DIGITS, "Digits"),
-        arrayOf(Internationalization.I18N_EDIT, "Edit"),
-        arrayOf(Internationalization.I18N_EXIT, "Exit"),
-        arrayOf(Internationalization.I18N_GENERATE, "Generate"),
-        arrayOf(Internationalization.I18N_FILE, "File"),
-        arrayOf(Internationalization.I18N_LENGTH, "Length"),
-        arrayOf(Internationalization.I18N_OPTIONS, "Options"),
-        arrayOf(Internationalization.I18N_PASSWORD, "Password"),
-        arrayOf(Internationalization.I18N_PRESETS, "Presets"),
-        arrayOf(Internationalization.I18N_SYMBOLS, "Symbols"),
-        arrayOf(Internationalization.I18N_TITLE, "Password Generator"),
+        arrayOf(I18N.I18N_COPY.name, "Copy"),
+        arrayOf(I18N.I18N_DIGITS.name, "Digits"),
+        arrayOf(I18N.I18N_EDIT.name, "Edit"),
+        arrayOf(I18N.I18N_EXIT.name, "Exit"),
+        arrayOf(I18N.I18N_GENERATE.name, "Generate"),
+        arrayOf(I18N.I18N_FILE.name, "File"),
+        arrayOf(I18N.I18N_LENGTH.name, "Length"),
+        arrayOf(I18N.I18N_OPTIONS.name, "Options"),
+        arrayOf(I18N.I18N_PASSWORD.name, "Password"),
+        arrayOf(I18N.I18N_PRESETS.name, "Presets"),
+        arrayOf(I18N.I18N_SYMBOLS.name, "Symbols"),
+        arrayOf(I18N.I18N_TITLE.name, "Password Generator"),
         //
-        arrayOf(Internationalization.I18N_AVOID_AMBIGUOUS, "Avoid ambiguous letters"),
-        arrayOf(Internationalization.I18N_LONG_PASSWORD, "Long Password"),
-        arrayOf(Internationalization.I18N_LOWER_CASE, "Lower Case"),
-        arrayOf(Internationalization.I18N_MEDIUM_PASSWORD, "Medium Password"),
-        arrayOf(Internationalization.I18N_UPPER_CASE, "Upper Case")
+        arrayOf(I18N.I18N_AVOID_AMBIGUOUS.name, "Avoid ambiguous letters"),
+        arrayOf(I18N.I18N_LONG_PASSWORD.name, "Long Password"),
+        arrayOf(I18N.I18N_LOWER_CASE.name, "Lower Case"),
+        arrayOf(I18N.I18N_MEDIUM_PASSWORD.name, "Medium Password"),
+        arrayOf(I18N.I18N_UPPER_CASE.name, "Upper Case")
     )
 }

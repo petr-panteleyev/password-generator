@@ -1,10 +1,11 @@
-// Copyright © 2017-2026 Petr Panteleyev
-// SPDX-License-Identifier: BSD-2-Clause
+// Copyright (c) Petr Panteleyev
+// SPDX-License-Identifier: MIT
 open module password.generator {
     requires java.base;
     requires java.desktop;
     requires com.formdev.flatlaf;
     requires org.panteleyev.crypto;
+    requires org.panteleyev.util;
     requires kotlin.stdlib;
 
     exports org.panteleyev.passwdgen;

@@ -1,5 +1,5 @@
-// Copyright © 2021-2026 Petr Panteleyev
-// SPDX-License-Identifier: BSD-2-Clause
+// Copyright (c) Petr Panteleyev
+// SPDX-License-Identifier: MIT
 package org.panteleyev.passwdgen
 
 import org.panteleyev.passwdgen.Shortcuts.CTRL_C
@@ -8,26 +8,25 @@ import org.panteleyev.passwdgen.Shortcuts.CTRL_L
 import org.panteleyev.passwdgen.Shortcuts.CTRL_M
 import org.panteleyev.passwdgen.Shortcuts.CTRL_P
 import org.panteleyev.passwdgen.Shortcuts.CTRL_U
-import org.panteleyev.passwdgen.Util.COLON
-import org.panteleyev.passwdgen.Util.uiString
-import org.panteleyev.passwdgen.bundles.Internationalization.I18N_AVOID_AMBIGUOUS
-import org.panteleyev.passwdgen.bundles.Internationalization.I18N_COPY
-import org.panteleyev.passwdgen.bundles.Internationalization.I18N_DIGITS
-import org.panteleyev.passwdgen.bundles.Internationalization.I18N_EDIT
-import org.panteleyev.passwdgen.bundles.Internationalization.I18N_EXIT
-import org.panteleyev.passwdgen.bundles.Internationalization.I18N_FILE
-import org.panteleyev.passwdgen.bundles.Internationalization.I18N_GENERATE
-import org.panteleyev.passwdgen.bundles.Internationalization.I18N_LENGTH
-import org.panteleyev.passwdgen.bundles.Internationalization.I18N_LONG_PASSWORD
-import org.panteleyev.passwdgen.bundles.Internationalization.I18N_LOWER_CASE
-import org.panteleyev.passwdgen.bundles.Internationalization.I18N_MEDIUM_PASSWORD
-import org.panteleyev.passwdgen.bundles.Internationalization.I18N_OPTIONS
-import org.panteleyev.passwdgen.bundles.Internationalization.I18N_PASSWORD
-import org.panteleyev.passwdgen.bundles.Internationalization.I18N_PRESETS
-import org.panteleyev.passwdgen.bundles.Internationalization.I18N_SYMBOLS
-import org.panteleyev.passwdgen.bundles.Internationalization.I18N_TITLE
-import org.panteleyev.passwdgen.bundles.Internationalization.I18N_UPPER_CASE
-import org.panteleyev.passwdgen.bundles.Internationalization.UI
+import org.panteleyev.passwdgen.bundles.I18N.Companion.COLON
+import org.panteleyev.passwdgen.bundles.I18N.Companion.UI
+import org.panteleyev.passwdgen.bundles.I18N.I18N_AVOID_AMBIGUOUS
+import org.panteleyev.passwdgen.bundles.I18N.I18N_COPY
+import org.panteleyev.passwdgen.bundles.I18N.I18N_DIGITS
+import org.panteleyev.passwdgen.bundles.I18N.I18N_EDIT
+import org.panteleyev.passwdgen.bundles.I18N.I18N_EXIT
+import org.panteleyev.passwdgen.bundles.I18N.I18N_FILE
+import org.panteleyev.passwdgen.bundles.I18N.I18N_GENERATE
+import org.panteleyev.passwdgen.bundles.I18N.I18N_LENGTH
+import org.panteleyev.passwdgen.bundles.I18N.I18N_LONG_PASSWORD
+import org.panteleyev.passwdgen.bundles.I18N.I18N_LOWER_CASE
+import org.panteleyev.passwdgen.bundles.I18N.I18N_MEDIUM_PASSWORD
+import org.panteleyev.passwdgen.bundles.I18N.I18N_OPTIONS
+import org.panteleyev.passwdgen.bundles.I18N.I18N_PASSWORD
+import org.panteleyev.passwdgen.bundles.I18N.I18N_PRESETS
+import org.panteleyev.passwdgen.bundles.I18N.I18N_SYMBOLS
+import org.panteleyev.passwdgen.bundles.I18N.I18N_TITLE
+import org.panteleyev.passwdgen.bundles.I18N.I18N_UPPER_CASE
 import org.panteleyev.password.PasswordCharacterSet
 import org.panteleyev.password.PasswordGenerator
 import java.awt.Toolkit
@@ -51,10 +50,10 @@ import javax.swing.border.EmptyBorder
 import kotlin.system.exitProcess
 
 class GeneratorController : JFrame() {
-    private val upperCaseCheckBox = JCheckBox(uiString(UI, I18N_UPPER_CASE))
-    private val lowerCaseCheckBox = JCheckBox(uiString(UI, I18N_LOWER_CASE))
-    private val digitsCheckBox = JCheckBox(uiString(UI, I18N_DIGITS))
-    private val symbolsCheckBox = JCheckBox(uiString(UI, I18N_SYMBOLS))
+    private val upperCaseCheckBox = JCheckBox(UI.get(I18N_UPPER_CASE))
+    private val lowerCaseCheckBox = JCheckBox(UI.get(I18N_LOWER_CASE))
+    private val digitsCheckBox = JCheckBox(UI.get(I18N_DIGITS))
+    private val symbolsCheckBox = JCheckBox(UI.get(I18N_SYMBOLS))
 
     private val characterSetCheckBoxes = listOf(
         upperCaseCheckBox, lowerCaseCheckBox, digitsCheckBox, symbolsCheckBox
@@ -67,7 +66,7 @@ class GeneratorController : JFrame() {
         symbolsCheckBox.text to PasswordCharacterSet.SYMBOLS
     )
 
-    private val avoidAmbiguousLettersCheckBox = JCheckBox(uiString(UI, I18N_AVOID_AMBIGUOUS)).apply {
+    private val avoidAmbiguousLettersCheckBox = JCheckBox(UI.get(I18N_AVOID_AMBIGUOUS)).apply {
         alignmentX = 0.0f
         border = EmptyBorder(5, 5, 5, 5)
     }
@@ -85,7 +84,7 @@ class GeneratorController : JFrame() {
     private val generator = PasswordGenerator()
 
     init {
-        title = uiString(UI, I18N_TITLE)
+        title = UI.get(I18N_TITLE)
         defaultCloseOperation = EXIT_ON_CLOSE
         jMenuBar = createMenuBar()
         iconImage = getIcon().image
@@ -95,7 +94,7 @@ class GeneratorController : JFrame() {
             add(Box.createVerticalStrut(5))
             add(JPanel().apply {
                 border = BorderFactory.createCompoundBorder(
-                    BorderFactory.createTitledBorder(uiString(UI, I18N_PASSWORD)),
+                    BorderFactory.createTitledBorder(UI.get(I18N_PASSWORD)),
                     EmptyBorder(5, 5, 5, 5)
                 )
                 alignmentX = 0.0f
@@ -104,7 +103,7 @@ class GeneratorController : JFrame() {
             add(Box.createVerticalStrut(5))
             add(JPanel().apply {
                 border = BorderFactory.createCompoundBorder(
-                    BorderFactory.createTitledBorder(uiString(UI, I18N_OPTIONS)),
+                    BorderFactory.createTitledBorder(UI.get(I18N_OPTIONS)),
                     EmptyBorder(5, 5, 5, 5)
                 )
                 layout = BoxLayout(this, BoxLayout.Y_AXIS)
@@ -127,7 +126,7 @@ class GeneratorController : JFrame() {
                     layout = BoxLayout(this, BoxLayout.X_AXIS)
                     alignmentX = 0.0f
                     border = EmptyBorder(5, 5, 5, 5)
-                    add(JLabel(uiString(UI, I18N_LENGTH, COLON)))
+                    add(JLabel(UI.get(I18N_LENGTH, COLON)))
                     add(Box.createHorizontalStrut(5))
                     add(lengthComboBox)
                     add(Box.createHorizontalGlue())
@@ -145,28 +144,28 @@ class GeneratorController : JFrame() {
     }
 
     private fun createMenuBar() = JMenuBar().apply {
-        add(JMenu(uiString(UI, I18N_FILE)).apply {
-            add(JMenuItem(uiString(UI, I18N_GENERATE)).apply {
+        add(JMenu(UI.get(I18N_FILE)).apply {
+            add(JMenuItem(UI.get(I18N_GENERATE)).apply {
                 accelerator = CTRL_G
                 addActionListener { onGenerate() }
             })
             add(JSeparator())
-            add(JMenuItem(uiString(UI, I18N_EXIT)).apply {
+            add(JMenuItem(UI.get(I18N_EXIT)).apply {
                 addActionListener { onExit() }
             })
         })
-        add(JMenu(uiString(UI, I18N_EDIT)).apply {
-            add(JMenuItem(uiString(UI, I18N_COPY)).apply {
+        add(JMenu(UI.get(I18N_EDIT)).apply {
+            add(JMenuItem(UI.get(I18N_COPY)).apply {
                 accelerator = CTRL_C
                 addActionListener { onCopy() }
             })
         })
-        add(JMenu(uiString(UI, I18N_PRESETS)).apply {
-            add(JMenuItem(uiString(UI, I18N_MEDIUM_PASSWORD)).apply {
+        add(JMenu(UI.get(I18N_PRESETS)).apply {
+            add(JMenuItem(UI.get(I18N_MEDIUM_PASSWORD)).apply {
                 accelerator = CTRL_M
                 addActionListener { onMediumPassword() }
             })
-            add(JMenuItem(uiString(UI, I18N_LONG_PASSWORD)).apply {
+            add(JMenuItem(UI.get(I18N_LONG_PASSWORD)).apply {
                 accelerator = CTRL_L
                 addActionListener { onLongPassword() }
             })

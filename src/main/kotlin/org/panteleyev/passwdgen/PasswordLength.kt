@@ -1,5 +1,5 @@
-// Copyright © 2021-2026 Petr Panteleyev
-// SPDX-License-Identifier: BSD-2-Clause
+// Copyright (c) Petr Panteleyev
+// SPDX-License-Identifier: MIT
 package org.panteleyev.passwdgen
 
 enum class PasswordLength(val length: Int) {

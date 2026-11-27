@@ -1,5 +1,5 @@
-// Copyright © 2025-2026 Petr Panteleyev
-// SPDX-License-Identifier: BSD-2-Clause
+// Copyright (c) Petr Panteleyev
+// SPDX-License-Identifier: MIT
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.panteleyev.jpackage.ImageType
 
@@ -10,7 +10,7 @@ plugins {
     id("org.panteleyev.jpackageplugin") version "2.1.0"
 }
 
-version = "26.10.1"
+version = "26.11.1"
 
 repositories {
     mavenCentral()
@@ -18,6 +18,7 @@ repositories {
 
 dependencies {
     implementation(libs.crypto)
+    implementation(libs.util)
     implementation(libs.flatlaf)
 
     implementation(jetbrains.annotations)
