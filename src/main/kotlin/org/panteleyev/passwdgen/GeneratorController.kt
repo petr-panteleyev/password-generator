@@ -2,35 +2,26 @@
 // SPDX-License-Identifier: MIT
 package org.panteleyev.passwdgen
 
+import org.panteleyev.freedesktop.Utility
+import org.panteleyev.freedesktop.Utility.isLinux
+import org.panteleyev.freedesktop.entry.DesktopEntryBuilder
+import org.panteleyev.freedesktop.entry.DesktopEntryBuilder.localeString
+import org.panteleyev.freedesktop.entry.DesktopEntryType
+import org.panteleyev.freedesktop.menu.Category
 import org.panteleyev.passwdgen.Shortcuts.CTRL_C
 import org.panteleyev.passwdgen.Shortcuts.CTRL_G
 import org.panteleyev.passwdgen.Shortcuts.CTRL_L
 import org.panteleyev.passwdgen.Shortcuts.CTRL_M
 import org.panteleyev.passwdgen.Shortcuts.CTRL_P
 import org.panteleyev.passwdgen.Shortcuts.CTRL_U
+import org.panteleyev.passwdgen.bundles.I18N
 import org.panteleyev.passwdgen.bundles.I18N.Companion.COLON
 import org.panteleyev.passwdgen.bundles.I18N.Companion.UI
-import org.panteleyev.passwdgen.bundles.I18N.I18N_AVOID_AMBIGUOUS
-import org.panteleyev.passwdgen.bundles.I18N.I18N_COPY
-import org.panteleyev.passwdgen.bundles.I18N.I18N_DIGITS
-import org.panteleyev.passwdgen.bundles.I18N.I18N_EDIT
-import org.panteleyev.passwdgen.bundles.I18N.I18N_EXIT
-import org.panteleyev.passwdgen.bundles.I18N.I18N_FILE
-import org.panteleyev.passwdgen.bundles.I18N.I18N_GENERATE
-import org.panteleyev.passwdgen.bundles.I18N.I18N_LENGTH
-import org.panteleyev.passwdgen.bundles.I18N.I18N_LONG_PASSWORD
-import org.panteleyev.passwdgen.bundles.I18N.I18N_LOWER_CASE
-import org.panteleyev.passwdgen.bundles.I18N.I18N_MEDIUM_PASSWORD
-import org.panteleyev.passwdgen.bundles.I18N.I18N_OPTIONS
-import org.panteleyev.passwdgen.bundles.I18N.I18N_PASSWORD
-import org.panteleyev.passwdgen.bundles.I18N.I18N_PRESETS
-import org.panteleyev.passwdgen.bundles.I18N.I18N_SYMBOLS
-import org.panteleyev.passwdgen.bundles.I18N.I18N_TITLE
-import org.panteleyev.passwdgen.bundles.I18N.I18N_UPPER_CASE
 import org.panteleyev.password.PasswordCharacterSet
 import org.panteleyev.password.PasswordGenerator
 import java.awt.Toolkit
 import java.awt.datatransfer.StringSelection
+import java.io.File
 import javax.swing.BorderFactory
 import javax.swing.Box
 import javax.swing.BoxLayout
@@ -50,10 +41,10 @@ import javax.swing.border.EmptyBorder
 import kotlin.system.exitProcess
 
 class GeneratorController : JFrame() {
-    private val upperCaseCheckBox = JCheckBox(UI.get(I18N_UPPER_CASE))
-    private val lowerCaseCheckBox = JCheckBox(UI.get(I18N_LOWER_CASE))
-    private val digitsCheckBox = JCheckBox(UI.get(I18N_DIGITS))
-    private val symbolsCheckBox = JCheckBox(UI.get(I18N_SYMBOLS))
+    private val upperCaseCheckBox = JCheckBox(UI.get(I18N.UPPER_CASE))
+    private val lowerCaseCheckBox = JCheckBox(UI.get(I18N.LOWER_CASE))
+    private val digitsCheckBox = JCheckBox(UI.get(I18N.DIGITS))
+    private val symbolsCheckBox = JCheckBox(UI.get(I18N.SYMBOLS))
 
     private val characterSetCheckBoxes = listOf(
         upperCaseCheckBox, lowerCaseCheckBox, digitsCheckBox, symbolsCheckBox
@@ -66,7 +57,7 @@ class GeneratorController : JFrame() {
         symbolsCheckBox.text to PasswordCharacterSet.SYMBOLS
     )
 
-    private val avoidAmbiguousLettersCheckBox = JCheckBox(UI.get(I18N_AVOID_AMBIGUOUS)).apply {
+    private val avoidAmbiguousLettersCheckBox = JCheckBox(UI.get(I18N.AVOID_AMBIGUOUS)).apply {
         alignmentX = 0.0f
         border = EmptyBorder(5, 5, 5, 5)
     }
@@ -84,7 +75,7 @@ class GeneratorController : JFrame() {
     private val generator = PasswordGenerator()
 
     init {
-        title = UI.get(I18N_TITLE)
+        title = UI.get(I18N.TITLE)
         defaultCloseOperation = EXIT_ON_CLOSE
         jMenuBar = createMenuBar()
         iconImage = getIcon().image
@@ -94,7 +85,7 @@ class GeneratorController : JFrame() {
             add(Box.createVerticalStrut(5))
             add(JPanel().apply {
                 border = BorderFactory.createCompoundBorder(
-                    BorderFactory.createTitledBorder(UI.get(I18N_PASSWORD)),
+                    BorderFactory.createTitledBorder(UI.get(I18N.PASSWORD)),
                     EmptyBorder(5, 5, 5, 5)
                 )
                 alignmentX = 0.0f
@@ -103,7 +94,7 @@ class GeneratorController : JFrame() {
             add(Box.createVerticalStrut(5))
             add(JPanel().apply {
                 border = BorderFactory.createCompoundBorder(
-                    BorderFactory.createTitledBorder(UI.get(I18N_OPTIONS)),
+                    BorderFactory.createTitledBorder(UI.get(I18N.OPTIONS)),
                     EmptyBorder(5, 5, 5, 5)
                 )
                 layout = BoxLayout(this, BoxLayout.Y_AXIS)
@@ -126,7 +117,7 @@ class GeneratorController : JFrame() {
                     layout = BoxLayout(this, BoxLayout.X_AXIS)
                     alignmentX = 0.0f
                     border = EmptyBorder(5, 5, 5, 5)
-                    add(JLabel(UI.get(I18N_LENGTH, COLON)))
+                    add(JLabel(UI.get(I18N.LENGTH, COLON)))
                     add(Box.createHorizontalStrut(5))
                     add(lengthComboBox)
                     add(Box.createHorizontalGlue())
@@ -144,28 +135,34 @@ class GeneratorController : JFrame() {
     }
 
     private fun createMenuBar() = JMenuBar().apply {
-        add(JMenu(UI.get(I18N_FILE)).apply {
-            add(JMenuItem(UI.get(I18N_GENERATE)).apply {
+        add(JMenu(UI.get(I18N.FILE)).apply {
+            add(JMenuItem(UI.get(I18N.GENERATE)).apply {
                 accelerator = CTRL_G
                 addActionListener { onGenerate() }
             })
+            if (isLinux()) {
+                add(JSeparator())
+                add(JMenuItem(UI.get(I18N.CREATE_DESKTOP_ENTRY)).apply {
+                    addActionListener { onCreateDesktopEntry() }
+                })
+            }
             add(JSeparator())
-            add(JMenuItem(UI.get(I18N_EXIT)).apply {
+            add(JMenuItem(UI.get(I18N.EXIT)).apply {
                 addActionListener { onExit() }
             })
         })
-        add(JMenu(UI.get(I18N_EDIT)).apply {
-            add(JMenuItem(UI.get(I18N_COPY)).apply {
+        add(JMenu(UI.get(I18N.EDIT)).apply {
+            add(JMenuItem(UI.get(I18N.COPY)).apply {
                 accelerator = CTRL_C
                 addActionListener { onCopy() }
             })
         })
-        add(JMenu(UI.get(I18N_PRESETS)).apply {
-            add(JMenuItem(UI.get(I18N_MEDIUM_PASSWORD)).apply {
+        add(JMenu(UI.get(I18N.PRESETS)).apply {
+            add(JMenuItem(UI.get(I18N.MEDIUM_PASSWORD)).apply {
                 accelerator = CTRL_M
                 addActionListener { onMediumPassword() }
             })
-            add(JMenuItem(UI.get(I18N_LONG_PASSWORD)).apply {
+            add(JMenuItem(UI.get(I18N.LONG_PASSWORD)).apply {
                 accelerator = CTRL_L
                 addActionListener { onLongPassword() }
             })
@@ -247,4 +244,27 @@ class GeneratorController : JFrame() {
     }
 
     private fun onExit(): Nothing = exitProcess(0)
+
+    private fun onCreateDesktopEntry() {
+        if (!isLinux()) return
+
+        Utility.getExecutablePath().ifPresent { command ->
+            run {
+                val execFile = File(command)
+                val rootDir = execFile.getParentFile().getParentFile().absolutePath
+
+                val desktopEntry = DesktopEntryBuilder(DesktopEntryType.APPLICATION)
+                    .version(DesktopEntryBuilder.VERSION_1_5)
+                    .name("Password Generator")
+                    .name(localeString("Генератор паролей", "ru_RU"))
+                    .categories(listOf(Category.UTILITY, Category.JAVA))
+                    .comment("Application to generate passwords")
+                    .comment(localeString("Приложение для генерации паролей", "ru_RU"))
+                    .exec("\"" + command + "\"")
+                    .icon("$rootDir/lib/Password Generator.png")
+                    .build()
+                desktopEntry.write("password-generator")
+            }
+        }
+    }
 }

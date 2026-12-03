@@ -1,5 +1,9 @@
 # Password Generator
 
+[![License](badges/license-mit.svg)](LICENSE)
+![Java](badges/java-25.svg)
+![Kotlin](badges/kotlin-2.5.0.svg)
+
 Simple password generator for desktop platforms like OS X, Linux or Windows.
 
 ![screenshot](docs/screenshot.png)
@@ -24,13 +28,13 @@ This options excludes characters that may look confusing depending on font: 'I',
 Set ```JAVA_HOME``` to JDK 25+.
 
 ```shell
-$ ./gradlew clean build
+./gradlew clean build
 ```
 
 ## Run
 
 ```shell
-$ ./gradlew run
+./gradlew run
 ```
 
 ## Custom Run-Time Image
@@ -48,6 +52,22 @@ Run-time image will be found in ```build/jlink``` directory.
 ```
 
 Installation packages will be found in ```build/dist``` directory.
+
+### Linux
+
+```shell
+./gradlew distTarGz
+```
+
+```build``` directory will contain an archive `password-generator-${project.version}-linux-x86_64.tar.gz` with the
+folowing structure:
+
+```text
+password-generator-${project.version}/
+├── password-generator.sh
+├── bin/
+└── lib/
+```
 
 ## Support
 

@@ -1,0 +1,20 @@
+# Copyright (c) Petr Panteleyev
+# SPDX-License-Identifier: MIT
+
+[versions]
+kotlin = "2.5.0"
+
+[plugins]
+jlink = { id = "org.panteleyev.jlinkplugin", version = "2.0.1" }
+jpackage = { id = "org.panteleyev.jpackageplugin", version = "2.1.0" }
+
+[libraries]
+org-panteleyev-crypto = { module = "org.panteleyev:org-panteleyev-crypto", version = "1.0.0" }
+org-panteleyev-util = { module = "org.panteleyev:org-panteleyev-util", version = "1.0.0" }
+org-panteleyev-freedesktop = { module = "org.panteleyev:org-panteleyev-freedesktop", version = "1.0.0" }
+
+jetbrains-annotations = { module = "org.jetbrains:annotations", version = "26.1.0" }
+#
+flatlaf = { module = "com.formdev:flatlaf", version = "3.6" }
+# test
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version = "6.1.3" }

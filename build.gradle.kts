@@ -4,26 +4,28 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.panteleyev.jpackage.ImageType
 
 plugins {
-    kotlin("jvm") version jetbrains.versions.kotlin
+    kotlin("jvm") version libs.versions.kotlin
     application
-    id("org.panteleyev.jlinkplugin") version "2.0.1"
-    id("org.panteleyev.jpackageplugin") version "2.1.0"
+    alias(libs.plugins.jlink)
+    alias(libs.plugins.jpackage)
 }
 
-version = "26.11.1"
+version = "26.11.2"
 
 repositories {
     mavenCentral()
+    mavenLocal()
 }
 
 dependencies {
-    implementation(libs.crypto)
-    implementation(libs.util)
+    implementation(libs.org.panteleyev.crypto)
+    implementation(libs.org.panteleyev.util)
+    implementation(libs.org.panteleyev.freedesktop)
     implementation(libs.flatlaf)
 
-    implementation(jetbrains.annotations)
+    implementation(libs.jetbrains.annotations)
 
-    testImplementation(junit.jupiter)
+    testImplementation(libs.junit.jupiter)
 }
 
 java {
@@ -46,6 +48,9 @@ application {
     mainModule.set("password.generator")
     mainClass.set("org.panteleyev.passwdgen.PasswordGeneratorApplicationKt")
 }
+tasks.named("distTar") { enabled = false }
+tasks.named("distZip") { enabled = false }
+
 
 tasks.register("copyDependencies", Copy::class) {
     from(configurations.runtimeClasspath).into(layout.buildDirectory.dir("jmods"))
@@ -97,4 +102,36 @@ tasks.jpackage {
 
 tasks.named<Test>("test") {
     useJUnitPlatform()
+}
+
+tasks.register("distTarGz", Tar::class) {
+    dependsOn(tasks.jpackage)
+
+    val version = project.version.toString()
+    val arch = "x86_64"
+    val os = "linux"
+
+    val exec = "755" // rwxr-xr-x
+    val read = "644" // rw-r--r--
+
+    archiveFileName.set("password-generator-${version}-${os}-${arch}.tgz")
+    destinationDirectory.set(layout.buildDirectory.dir("distributions"))
+    compression = Compression.GZIP
+
+    from(layout.buildDirectory.dir("dist/Password Generator")) {
+        into("password-generator-${version}")
+        exclude("bin/Password Generator")
+        filePermissions { unix(read) }
+        dirPermissions { unix(exec) }
+    }
+
+    from(layout.buildDirectory.file("dist/Password Generator/bin/Password Generator")) {
+        into("password-generator-${version}/bin")
+        filePermissions { unix(exec) }
+    }
+
+    from(layout.projectDirectory.file("bin/password-generator.sh")) {
+        into("password-generator-${version}")
+        filePermissions { unix(exec) }
+    }
 }

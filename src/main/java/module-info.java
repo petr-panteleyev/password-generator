@@ -6,6 +6,7 @@ open module password.generator {
     requires com.formdev.flatlaf;
     requires org.panteleyev.crypto;
     requires org.panteleyev.util;
+    requires org.panteleyev.freedesktop;
     requires kotlin.stdlib;
 
     exports org.panteleyev.passwdgen;
